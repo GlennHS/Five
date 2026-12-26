@@ -9,7 +9,7 @@ const CHANGELOG: ChangelogEntry[] = [
       { type: "feat", notes: "Add \"last logged\" time to action cards" },
       { type: "fix", notes: "Can no longer increment/decrement new actions' metric values outside of +/-100" },
       { type: "fix", notes: "Fixed issue where archived actions still showed in quick log" },
-      { type: "fix", notes: "Other QoL fixes (visible in GitHub commits, yay FOSS" },
+      { type: "fix", notes: "Other QoL fixes (visible in GitHub commits, yay FOSS)" },
     ],
   },
   {
