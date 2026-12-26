@@ -2,6 +2,17 @@ import { ChangelogEntry } from "./types";
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-26",
+    version: "v0.4.0-beta",
+    changes: [
+      { type: "feat", notes: "Add ability to favourite actions!! Favouriting actions moves them to the top of your Quick Log and the Track page" },
+      { type: "feat", notes: "Add \"last logged\" time to action cards" },
+      { type: "fix", notes: "Can no longer increment/decrement new actions' metric values outside of +/-100" },
+      { type: "fix", notes: "Fixed issue where archived actions still showed in quick log" },
+      { type: "fix", notes: "Other QoL fixes (visible in GitHub commits, yay FOSS" },
+    ],
+  },
+  {
     date: "2026-05-06",
     version: "v0.3.1-beta",
     changes: [
