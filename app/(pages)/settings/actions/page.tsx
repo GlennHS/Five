@@ -58,7 +58,6 @@ export default function Page() {
     const term = debouncedSearch.trim().toLowerCase()
     
     const filteredDefs = actionDefinitions
-      .filter(def => !def.archived)
       .filter(def => {
         // search
         const nameMatch = term ? def.name.toLowerCase().includes(term) : true
@@ -99,19 +98,20 @@ export default function Page() {
   }
 
   async function saveEdit(id: number) {
-  if (!editName.trim()) return
+    if (!editName.trim()) return
 
-  const updated: ActionDefinitionDB = {
-    id,
-    name: editName,
-    tagIds: editTagIds,
-    ...editMetrics,
-    archived: false,
+    const updated: ActionDefinitionDB = {
+      id,
+      name: editName,
+      tagIds: editTagIds,
+      favourite: false,
+      ...editMetrics,
+      archived: false,
+    }
+
+    updateActionDefinition(updated)
+    setEditingId(null)
   }
-
-  updateActionDefinition(updated)
-  setEditingId(null)
-}
 
   function cancelEdit() {
     setEditingId(null)
@@ -142,6 +142,7 @@ export default function Page() {
     const newDef: Omit<ActionDefinitionDB, "id"> = {
       name,
       tagIds: selectedTagIds,
+      favourite: false,
       ...metrics,
       archived: false,
     }
@@ -278,7 +279,7 @@ export default function Page() {
                   />
                 ) : (
                   <div className="font-medium">
-                    {action.archived && (<span className="italic font-semibold">[Archived] </span>)}
+                    {action.archived && (<span className="italic font-semibold text-2xs">[Arc.] </span>)}
                     {action.name}
                   </div>
                 )}
