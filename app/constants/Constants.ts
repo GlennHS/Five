@@ -48,4 +48,4 @@ export const METRIC_INFO = {
   }
 }
 
-export const VERSION_NUMBER = "0.3.1-beta"
+export const VERSION_NUMBER = "0.4.0-beta"
